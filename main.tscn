@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://5oysmyqrl2t8"]
+
+[ext_resource type="Shader" uid="uid://csgrpbvthn27" path="res://interrupt_parallax.gdshader" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://b78smgqbmoyts" path="res://gb_parallax_map.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://i40n7iq5dx71" path="res://gb_texture_map.png" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://c2fa0r6e54l26" path="res://manual_override.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://bk0ld4dk4qwun" path="res://gradient_map_visual.gd" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://bqkehby7enmp7" path="res://custom_hblank_effect.gd" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://ckeq8wfutm6c1" path="res://stripe_hblank_gradient.tres" id="6_272bh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xm2m"]
+shader = ExtResource("1_ig7tw")
+shader_parameter/strength = 1.0
+shader_parameter/manual_offset = 1.0
+shader_parameter/auto_scroll = true
+shader_parameter/parallax_map = ExtResource("2_h2yge")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]
+shader = ExtResource("1_ig7tw")
+shader_parameter/strength = 1.0
+shader_parameter/manual_offset = 1.0
+shader_parameter/auto_scroll = false
+shader_parameter/parallax_map = ExtResource("6_272bh")
+
+[node name="Node2D" type="Node2D" unique_id=1245904723]
+
+[node name="Game Boy Style" type="TextureRect" parent="." unique_id=591637521]
+texture_filter = 1
+material = SubResource("ShaderMaterial_0xm2m")
+offset_right = 160.0
+offset_bottom = 144.0
+texture = ExtResource("3_1bvp3")
+stretch_mode = 1
+script = ExtResource("4_1bvp3")
+
+[node name="Gradient Map Visual" type="TextureRect" parent="Game Boy Style" unique_id=462962360]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 144.0
+texture = ExtResource("2_h2yge")
+script = ExtResource("5_7mycd")
+
+[node name="Label" type="Label" parent="Game Boy Style" unique_id=1630376614]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 145.0
+offset_right = 158.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+text = "Arrow keys to manual scroll!"
+
+[node name="Custom Hblank Effect" type="TextureRect" parent="." unique_id=1056689050]
+texture_filter = 1
+material = SubResource("ShaderMaterial_272bh")
+offset_left = 160.0
+offset_right = 320.0
+offset_bottom = 144.0
+texture = ExtResource("3_1bvp3")
+stretch_mode = 1
+script = ExtResource("5_lquwl")
+
+[node name="Gradient Map Visual" type="TextureRect" parent="Custom Hblank Effect" unique_id=1565434451]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 144.0
+texture = ExtResource("6_272bh")
+script = ExtResource("5_7mycd")
+
+[node name="Label2" type="Label" parent="Custom Hblank Effect" unique_id=1545751372]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 145.0
+offset_right = 158.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+text = "You can automate manual offset to get weird!"
+autowrap_mode = 3
